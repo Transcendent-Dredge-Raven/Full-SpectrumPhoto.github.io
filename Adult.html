@@ -1,16 +1,77 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <title>Page Title</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adult | Full-Spectrum Photo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#9B111E;color:#fff;font:1.1rem/1.6 Georgia,serif}
+header{background:#6B8E23;color:#fff;text-align:center;padding:2rem 1rem}
+h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.1}
+header p{font-size:1.3rem;font-style:italic}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:1.5rem}
+nav a{background:#fff;color:#2c3b0e;padding:.6rem 1.4rem;border-radius:4px;text-decoration:none;font-weight:bold}
+nav a:hover,nav a:focus-visible{background:#111;color:#fff}
+main{max-width:60rem;margin:auto;padding:2rem 1rem}
+section{padding:2.5rem 0;border-bottom:2px solid #111}
+select,button{font:inherit;padding:.4rem .6rem;margin:0 .4rem .5rem 0}
+</style>
 </head>
-
 <body>
-    <h2>Welcome To GFG</h2>
+<header>
+  <h1>Full-Spectrum Photo</h1>
+  <p>You Dream It, We Shoot It.</p>
+  <nav>
+    <a href="real-estate.html">Real Estate</a>
+    <a href="professional.html">Professional</a>
+    <a href="family.html">Family</a>
+    <a href="adult.html">Adult</a>
+  </nav>
+</header>
+<main>
+  <div id="gate">
+    <p>This page is for adults 18 and older. Enter your date of birth to continue.</p>
     <p>
-        Default code has been
-        loaded into the Editor.
+      <select id="month" aria-label="Month"><option value="">Month</option></select>
+      <select id="day" aria-label="Day"><option value="">Day</option></select>
+      <select id="year" aria-label="Year"><option value="">Year</option></select>
+      <button id="go">Enter</button>
     </p>
-</body>
+    <p id="msg" role="alert"></p>
+  </div>
+  <div id="content" hidden>
+    <p>Placeholder Text</p>
+  </div>
+  <noscript><p>Please turn on JavaScript to verify your age.</p></noscript>
+</main>
+<script>
+function fill(id, value, label) {
+  document.getElementById(id).add(new Option(label, value));
+}
+['January','February','March','April','May','June','July','August','September','October','November','December']
+  .forEach(function (name, i) { fill('month', i + 1, name); });
+for (var d = 1; d <= 31; d++) fill('day', d, d);
+for (var y = new Date().getFullYear(); y >= 1900; y--) fill('year', y, y);
 
+document.getElementById('go').addEventListener('click', function () {
+  var m = Number(document.getElementById('month').value);
+  var d = Number(document.getElementById('day').value);
+  var y = Number(document.getElementById('year').value);
+  var msg = document.getElementById('msg');
+  if (!m || !d || !y || new Date(y, m - 1, d).getDate() !== d) {
+    msg.textContent = 'Please choose a valid date of birth.';
+    return;
+  }
+  var t = new Date();
+  var age = t.getFullYear() - y;
+  if (t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < d)) age--;
+  if (age < 18) { msg.textContent = 'Sorry, you cannot view this page.'; return; }
+  document.getElementById('gate').hidden = true;
+  document.getElementById('content').hidden = false;
+});
+</script>
+</body>
 </html>
+
